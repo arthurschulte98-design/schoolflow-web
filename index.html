@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchoolFlow – Dein smarter Schulplaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal:#00BCD4; --teal-d:#0097A7; --navy:#1A237E;
+      --yellow:#FFD600; --white:#FFFFFF; --offwhite:#F8F9FF;
+      --gray:#546E7A; --light:#E3F2FD; --line:#90CAF9;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--offwhite);color:var(--navy);overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:2px solid var(--line);box-shadow:0 2px 20px rgba(0,188,212,0.08);}
+    .nav-logo{font-family:'Caveat',cursive;font-size:28px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px;}
+    .nav-logo .dot{width:10px;height:10px;background:var(--teal);border-radius:50%;display:inline-block;}
+    .nav-links{display:flex;gap:32px;align-items:center;}
+    .nav-links a{font-size:15px;font-weight:700;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--teal);}
+    .nav-cta{background:var(--teal)!important;color:white!important;padding:10px 24px;border-radius:50px;transition:background 0.2s,transform 0.2s!important;}
+    .nav-cta:hover{background:var(--teal-d)!important;transform:scale(1.04)!important;}
+
+    .hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;position:relative;overflow:hidden;background-color:var(--white);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;}
+    .hero::after{content:'';position:absolute;top:0;bottom:0;left:96px;width:2px;background:rgba(255,80,80,0.25);}
+    .hero-content{position:relative;z-index:2;max-width:580px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--light);border:2px solid var(--teal);border-radius:50px;padding:6px 18px;font-size:13px;font-weight:800;color:var(--teal-d);margin-bottom:24px;animation:fadeUp 0.6s ease both;}
+    .hero-title{font-family:'Caveat',cursive;font-size:clamp(52px,8vw,88px);font-weight:700;line-height:1.05;color:var(--navy);margin-bottom:16px;animation:fadeUp 0.6s 0.1s ease both;}
+    .hero-title .accent{color:var(--teal);}
+    .hero-title .hl{display:inline-block;position:relative;}
+    .hero-title .hl::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:6px;background:var(--yellow);border-radius:3px;transform:rotate(-1deg);}
+    .hero-sub{font-size:18px;font-weight:600;color:var(--gray);line-height:1.6;margin-bottom:40px;animation:fadeUp 0.6s 0.2s ease both;}
+    .hero-buttons{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both;}
+
+    .doodle{position:absolute;opacity:0.12;animation:float 6s ease-in-out infinite;pointer-events:none;font-size:56px;}
+    .doodle:nth-child(1){top:14%;right:7%;font-size:80px;animation-delay:0s;}
+    .doodle:nth-child(2){top:52%;right:17%;font-size:44px;animation-delay:1.5s;}
+    .doodle:nth-child(3){top:28%;right:28%;font-size:36px;animation-delay:3s;}
+    .doodle:nth-child(4){bottom:18%;right:5%;font-size:60px;animation-delay:2s;}
+    .doodle:nth-child(5){top:68%;right:36%;font-size:32px;animation-delay:4s;}
+
+    .phone-wrap{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;animation:fadeUp 0.8s 0.4s ease both;}
+    .phone-frame{width:260px;background:var(--navy);border-radius:36px;padding:12px;box-shadow:0 30px 80px rgba(26,35,126,0.3);transform:rotate(2deg);}
+    .phone-screen{background:white;border-radius:28px;overflow:hidden;padding:20px 16px;}
+    .phone-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+    .phone-title{font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:var(--navy);}
+    .phone-avatar{width:32px;height:32px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:white;font-weight:700;}
+    .pcard{background:var(--light);border-radius:14px;padding:12px;margin-bottom:9px;border-left:4px solid var(--teal);}
+    .pcard.red{border-left-color:#EF5350;background:#ffebee;}
+    .pcard.green{border-left-color:#66BB6A;background:#e8f5e9;}
+    .pcard-t{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+    .pcard-s{font-size:10px;color:var(--gray);}
+    .pbadge{display:inline-block;background:var(--teal);color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;margin-top:5px;}
+    .pbadge.red{background:#EF5350;}
+    .pbadge.green{background:#66BB6A;}
+    .pnav{display:flex;justify-content:space-around;margin-top:14px;padding-top:10px;border-top:1px solid #eee;}
+    .pnav-i{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;color:var(--gray);font-weight:700;}
+    .pnav-i.active{color:var(--teal);}
+    .pnav-icon{font-size:15px;}
+
+    .btn-primary{background:var(--navy);color:white;padding:16px 36px;border-radius:50px;font-size:16px;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(26,35,126,0.25);}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(26,35,126,0.3);}
+    .btn-secondary{background:white;color:var(--navy);padding:16px 36px;border-radius:50px;font-size:16px;font-weight:800;text-decoration:none;border:2.5px solid var(--navy);transition:transform 0.2s,background 0.2s;}
+    .btn-secondary:hover{transform:translateY(-3px);background:var(--light);}
+
+    .stats-bar{background:var(--navy);padding:32px 48px;display:flex;justify-content:center;gap:80px;flex-wrap:wrap;}
+    .stat{text-align:center;color:white;}
+    .stat-n{font-family:'Caveat',cursive;font-size:48px;font-weight:700;color:var(--teal);line-height:1;}
+    .stat-l{font-size:13px;font-weight:700;color:rgba(255,255,255,0.55);margin-top:4px;}
+
+    section{padding:100px 48px;}
+    .sec-label{font-family:'Caveat',cursive;font-size:20px;font-weight:600;color:var(--teal);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .sec-label::before{content:'';display:inline-block;width:32px;height:3px;background:var(--teal);border-radius:2px;}
+    .sec-title{font-family:'Caveat',cursive;font-size:clamp(36px,5vw,56px);font-weight:700;color:var(--navy);line-height:1.15;margin-bottom:20px;}
+    .sec-sub{font-size:17px;font-weight:600;color:var(--gray);max-width:540px;line-height:1.7;}
+
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px;}
+    .feat-card{background:white;border-radius:24px;padding:32px;border:2.5px solid #E3F2FD;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;}
+    .feat-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,188,212,0.12);border-color:var(--teal);}
+    .feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal);transform:scaleX(0);transition:transform 0.3s;}
+    .feat-card:hover::before{transform:scaleX(1);}
+    .feat-icon{font-size:40px;margin-bottom:20px;display:block;}
+    .feat-title{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+    .feat-desc{font-size:15px;font-weight:600;color:var(--gray);line-height:1.6;}
+    .feat-tag{display:inline-block;margin-top:16px;background:var(--light);color:var(--teal-d);font-size:12px;font-weight:800;padding:4px 12px;border-radius:50px;}
+    .feat-tag.pro{background:#FFF8E1;color:#F57F17;}
+
+    .how-sec{background:var(--navy);}
+    .how-sec .sec-title{color:white;}
+    .how-sec .sec-sub{color:rgba(255,255,255,0.55);}
+    .how-sec .sec-label{color:var(--teal);}
+    .how-sec .sec-label::before{background:var(--teal);}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin-top:60px;}
+    .step{text-align:center;}
+    .step-num{font-family:'Caveat',cursive;font-size:80px;font-weight:700;color:rgba(0,188,212,0.2);line-height:1;margin-bottom:-20px;}
+    .step-icon{font-size:48px;margin-bottom:16px;display:block;}
+    .step-title{font-size:20px;font-weight:800;color:white;margin-bottom:10px;}
+    .step-desc{font-size:15px;font-weight:600;color:rgba(255,255,255,0.5);line-height:1.6;}
+
+    .doodle-div{text-align:center;padding:48px;background:white;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);}
+    .doodle-txt{font-family:'Caveat',cursive;font-size:28px;font-weight:600;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+    .doodle-hl{color:var(--navy);background:var(--yellow);padding:0 8px;border-radius:4px;transform:rotate(-1deg);display:inline-block;}
+
+    .pro-sec{background:var(--offwhite);}
+    .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px;}
+    .pro-list{list-style:none;display:flex;flex-direction:column;gap:16px;}
+    .pro-item{display:flex;align-items:flex-start;gap:14px;}
+    .pro-check{width:28px;height:28px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:white;flex-shrink:0;margin-top:2px;}
+    .pro-text{font-size:16px;font-weight:700;color:var(--navy);}
+    .pro-text span{display:block;font-size:13px;font-weight:600;color:var(--gray);}
+    .pro-card{background:var(--navy);border-radius:32px;padding:48px 40px;text-align:center;color:white;position:relative;overflow:hidden;}
+    .pro-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--teal);border-radius:50%;opacity:0.1;}
+    .pro-badge{display:inline-block;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:900;padding:6px 18px;border-radius:50px;margin-bottom:24px;letter-spacing:1px;}
+    .pro-price{font-family:'Caveat',cursive;font-size:72px;font-weight:700;color:var(--teal);line-height:1;margin-bottom:4px;}
+    .pro-price-s{font-size:14px;font-weight:600;color:rgba(255,255,255,0.5);margin-bottom:32px;}
+    .pro-cta{display:block;background:var(--teal);color:white;padding:18px 40px;border-radius:50px;font-size:17px;font-weight:800;text-decoration:none;transition:transform 0.2s,background 0.2s;}
+    .pro-cta:hover{transform:scale(1.04);background:var(--teal-d);}
+    .pro-note{font-size:13px;font-weight:600;color:rgba(255,255,255,0.4);margin-top:16px;}
+
+    .cta-sec{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-d) 100%);text-align:center;position:relative;overflow:hidden;}
+    .cta-title{font-family:'Caveat',cursive;font-size:clamp(40px,6vw,68px);font-weight:700;color:white;margin-bottom:16px;}
+    .cta-sub{font-size:18px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:48px;}
+    .cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+    .btn-white{background:white;color:var(--teal-d);padding:18px 40px;border-radius:50px;font-size:17px;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+    .btn-white:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.2);}
+    .btn-outline-w{background:transparent;color:white;padding:18px 40px;border-radius:50px;font-size:17px;font-weight:800;text-decoration:none;border:2.5px solid rgba(255,255,255,0.6);transition:transform 0.2s,background 0.2s;}
+    .btn-outline-w:hover{transform:translateY(-3px);background:rgba(255,255,255,0.1);}
+
+    footer{background:#0D1B2A;color:rgba(255,255,255,0.5);padding:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+    .footer-logo{font-family:'Caveat',cursive;font-size:24px;font-weight:700;color:white;}
+    .footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+    .footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:14px;font-weight:600;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--teal);}
+    .footer-copy{font-size:13px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-15px) rotate(5deg);}66%{transform:translateY(-8px) rotate(-3deg);}}
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    @media(max-width:900px){
+      nav{padding:16px 24px;}
+      .nav-links{display:none;}
+      .hero{padding:100px 24px 60px;}
+      .hero::after{left:24px;}
+      .phone-wrap{display:none;}
+      section{padding:60px 24px;}
+      .stats-bar{gap:40px;padding:32px 24px;}
+      .pro-grid{grid-template-columns:1fr;}
+      footer{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><span class="dot"></span> SchoolFlow</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pro">Pro</a>
+    <a href="hilfe.html">Hilfe</a>
+    <a href="#download" class="nav-cta">Jetzt laden</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="doodle">📚</div>
+  <div class="doodle">✏️</div>
+  <div class="doodle">💡</div>
+  <div class="doodle">🔍</div>
+  <div class="doodle">🎓</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ Für Schüler – von Schülern</div>
+    <h1 class="hero-title">
+      Schule im<br>
+      <span class="hl">Flow</span><span class="accent">.</span>
+    </h1>
+    <p class="hero-sub">
+      Noten tracken, Klausuren planen, Hausaufgaben im Blick –
+      alles in einer smarten App. Weniger Chaos, mehr Erfolg.
+    </p>
+    <div class="hero-buttons">
+      <a href="#download" class="btn-primary"><span>▶</span> Jetzt kostenlos laden</a>
+      <a href="#features" class="btn-secondary">Features entdecken →</a>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-topbar">
+          <div class="phone-title">Guten Morgen! 👋</div>
+          <div class="phone-avatar">A</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-t">📝 Mathe – Hausaufgabe</div>
+          <div class="pcard-s">Fällig morgen, 07.03.</div>
+          <div class="pbadge">Offen</div>
+        </div>
+        <div class="pcard red">
+          <div class="pcard-t">📅 Englisch Klausur</div>
+          <div class="pcard-s">In 5 Tagen · 30 Min/Tag</div>
+          <div class="pbadge red">Bald!</div>
+        </div>
+        <div class="pcard green">
+          <div class="pcard-t">⭐ Gesamtschnitt</div>
+          <div class="pcard-s">Alle Fächer · 25/26</div>
+          <div class="pbadge green">2,3 ↑</div>
+        </div>
+        <div class="pnav">
+          <div class="pnav-i active"><div class="pnav-icon">🏠</div>Home</div>
+          <div class="pnav-i"><div class="pnav-icon">📅</div>Klausuren</div>
+          <div class="pnav-i"><div class="pnav-icon">✅</div>HA</div>
+          <div class="pnav-i"><div class="pnav-icon">⭐</div>Noten</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Kostenlos starten</div></div>
+  <div class="stat"><div class="stat-n">0 €</div><div class="stat-l">Keine Abo-Falle</div></div>
+  <div class="stat"><div class="stat-n">4,99€</div><div class="stat-l">Pro – einmalig</div></div>
+  <div class="stat"><div class="stat-n">🇩🇪</div><div class="stat-l">Made in Germany</div></div>
+</div>
+
+<section id="features">
+  <div class="reveal">
+    <div class="sec-label">Was SchoolFlow kann</div>
+    <h2 class="sec-title">Alles was du für<br>die Schule brauchst.</h2>
+    <p class="sec-sub">Von Hausaufgaben über Klausuren bis zu Noten – SchoolFlow bringt Ordnung in deinen Schulalltag.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card reveal">
+      <span class="feat-icon">📝</span>
+      <div class="feat-title">Hausaufgaben</div>
+      <div class="feat-desc">Alle Aufgaben mit Fälligkeitsdatum im Blick. Nach Fach sortiert, nie wieder vergessen.</div>
+      <span class="feat-tag">✓ Kostenlos</span>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">📅</span>
+      <div class="feat-title">Klausurenplaner</div>
+      <div class="feat-desc">Klausuren eintragen, Lernziel setzen und mit dem integrierten Lernmodus vorbereiten.</div>
+      <span class="feat-tag">✓ Kostenlos</span>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">⭐</span>
+      <div class="feat-title">Notentracker</div>
+      <div class="feat-desc">Schriftliche & mündliche Noten eintragen. Automatischer Schnitt pro Fach, Halbjahr und Jahr.</div>
+      <span class="feat-tag">✓ Kostenlos</span>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">📊</span>
+      <div class="feat-title">Statistiken</div>
+      <div class="feat-desc">Lernzeit auswerten, Notenentwicklung verfolgen – erkenne deine Stärken und Schwächen.</div>
+      <span class="feat-tag pro">🔒 Pro</span>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🌙</span>
+      <div class="feat-title">Dark Mode & Themes</div>
+      <div class="feat-desc">Wähle zwischen Light und Dark Mode. Pro-User können Akzentfarben frei anpassen.</div>
+      <span class="feat-tag pro">🔒 Pro (Farben)</span>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🔔</span>
+      <div class="feat-title">Erinnerungen</div>
+      <div class="feat-desc">Tägliche Benachrichtigungen für Hausaufgaben und Klausuren – nie wieder unvorbereitet.</div>
+      <span class="feat-tag">✓ Kostenlos</span>
+    </div>
+  </div>
+</section>
+
+<section class="how-sec">
+  <div class="reveal">
+    <div class="sec-label">So einfach geht's</div>
+    <h2 class="sec-title">In 3 Schritten<br>zum Flow-State.</h2>
+    <p class="sec-sub">SchoolFlow ist so einfach, dass du keine Anleitung brauchst. Aber falls doch – hier ist eine.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <span class="step-icon">🏫</span>
+      <div class="step-title">Fächer anlegen</div>
+      <div class="step-desc">Trag deine Schulfächer ein, wähle Farben und stelle die Gewichtung schriftlich/mündlich ein.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <span class="step-icon">✏️</span>
+      <div class="step-title">Alltag eintragen</div>
+      <div class="step-desc">Hausaufgaben, Klausuren und Noten in Sekunden eintragen. Schnell, einfach, übersichtlich.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <span class="step-icon">🚀</span>
+      <div class="step-title">Im Flow bleiben</div>
+      <div class="step-desc">Lass dich erinnern und behalte immer den Überblick – weniger Stress, bessere Noten.</div>
+    </div>
+  </div>
+</section>
+
+<div class="doodle-div">
+  <div class="doodle-txt">
+    <span>Kein Abo.</span>
+    <span class="doodle-hl">Kein Stress.</span>
+    <span>Kein Chaos mehr.</span>
+    <span>✏️</span>
+  </div>
+</div>
+
+<section id="pro" class="pro-sec">
+  <div class="reveal">
+    <div class="sec-label">SchoolFlow Pro</div>
+    <h2 class="sec-title">Mehr Power<br>für mehr Flow.</h2>
+    <p class="sec-sub">Einmal kaufen, für immer nutzen. Kein Abo, keine versteckten Kosten.</p>
+  </div>
+  <div class="pro-grid">
+    <ul class="pro-list reveal">
+      <li class="pro-item">
+        <div class="pro-check">✓</div>
+        <div class="pro-text">Keine Werbung<span>Konzentriere dich aufs Lernen – ohne Ablenkung.</span></div>
+      </li>
+      <li class="pro-item">
+        <div class="pro-check">✓</div>
+        <div class="pro-text">Detaillierte Statistiken<span>Lernzeit, Notenentwicklung und mehr im Überblick.</span></div>
+      </li>
+      <li class="pro-item">
+        <div class="pro-check">✓</div>
+        <div class="pro-text">Themes & Akzentfarben<span>Passe Light- und Dark-Mode ganz nach deinem Geschmack an.</span></div>
+      </li>
+      <li class="pro-item">
+        <div class="pro-check">✓</div>
+        <div class="pro-text">Exklusive App Icons<span>Mehrere Icon-Designs für deinen Homescreen.</span></div>
+      </li>
+      <li class="pro-item">
+        <div class="pro-check">✓</div>
+        <div class="pro-text">Alle zukünftigen Pro-Features<span>Einmal kaufen – alle kommenden Updates inklusive.</span></div>
+      </li>
+    </ul>
+    <div class="pro-card reveal">
+      <div class="pro-badge">⭐ PRO VERSION</div>
+      <div class="pro-price">4,99€</div>
+      <div class="pro-price-s">Einmaliger Kauf · Kein Abo</div>
+      <a href="#download" class="pro-cta">Jetzt upgraden →</a>
+      <div class="pro-note">Verfügbar direkt in der App über Google Play</div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="cta-sec">
+  <div class="reveal">
+    <h2 class="cta-title">Bereit für deinen<br>Schul-Flow? 🚀</h2>
+    <p class="cta-sub">Kostenlos herunterladen. In 2 Minuten eingerichtet.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white"><span>▶</span> Google Play – Kostenlos</a>
+      <a href="mailto:support@schoolflow.info" class="btn-outline-w">✉️ Kontakt & Support</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SchoolFlow</div>
+  <div class="footer-links">
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="hilfe.html">Hilfe & FAQ</a>
+    <a href="mailto:support@schoolflow.info">support@schoolflow.info</a>
+  </div>
+  <div class="footer-copy">© 2026 SchoolFlow · Arthur Schulte</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

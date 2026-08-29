@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilfe & FAQ – SchoolFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--teal:#00BCD4;--teal-d:#0097A7;--navy:#1A237E;--gray:#546E7A;--light:#E3F2FD;--line:#90CAF9;--yellow:#FFD600;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:#F8F9FF;color:var(--navy);}
+
+    nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:white;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:100;}
+    .nav-logo{font-family:'Caveat',cursive;font-size:28px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px;}
+    .nav-logo .dot{width:10px;height:10px;background:var(--teal);border-radius:50%;display:inline-block;}
+    .back{font-size:14px;font-weight:700;color:var(--teal);text-decoration:none;}
+    .back:hover{text-decoration:underline;}
+
+    /* HERO */
+    .hero{background:var(--navy);padding:80px 48px 60px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'❓ 💡 📚 ✏️ 🎓 🔍';position:absolute;top:0;left:0;right:0;font-size:60px;opacity:0.05;letter-spacing:40px;white-space:nowrap;overflow:hidden;}
+    .hero-label{font-family:'Caveat',cursive;font-size:20px;color:var(--teal);margin-bottom:12px;}
+    .hero-title{font-family:'Caveat',cursive;font-size:clamp(40px,6vw,64px);font-weight:700;color:white;margin-bottom:16px;}
+    .hero-title .hl{color:var(--teal);}
+    .hero-sub{font-size:17px;font-weight:600;color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 40px;}
+
+    /* SEARCH BOX */
+    .search-wrap{max-width:520px;margin:0 auto;position:relative;}
+    .search-input{width:100%;padding:18px 24px 18px 56px;border-radius:50px;border:none;font-size:16px;font-family:'Nunito',sans-serif;font-weight:700;outline:none;color:var(--navy);}
+    .search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:20px;}
+
+    /* CATEGORIES */
+    .categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:48px 48px 0;}
+    .cat-btn{padding:10px 22px;border-radius:50px;border:2.5px solid var(--line);background:white;font-size:14px;font-weight:800;color:var(--gray);cursor:pointer;transition:all 0.2s;font-family:'Nunito',sans-serif;}
+    .cat-btn:hover,.cat-btn.active{background:var(--teal);border-color:var(--teal);color:white;}
+
+    /* MAIN LAYOUT */
+    main{max-width:800px;margin:0 auto;padding:48px 24px 100px;}
+
+    .section-title{font-family:'Caveat',cursive;font-size:32px;font-weight:700;color:var(--navy);margin:48px 0 20px;display:flex;align-items:center;gap:12px;}
+    .section-title .icon{font-size:28px;}
+
+    /* FAQ ACCORDION */
+    .faq-item{background:white;border-radius:16px;border:2px solid var(--line);margin-bottom:12px;overflow:hidden;transition:border-color 0.2s;}
+    .faq-item.open{border-color:var(--teal);}
+    .faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;user-select:none;gap:16px;}
+    .faq-q-text{font-size:16px;font-weight:800;color:var(--navy);}
+    .faq-arrow{font-size:18px;color:var(--teal);transition:transform 0.3s;flex-shrink:0;}
+    .faq-item.open .faq-arrow{transform:rotate(180deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;}
+    .faq-item.open .faq-a{max-height:400px;padding:0 24px 20px;}
+    .faq-a p{font-size:15px;font-weight:600;color:var(--gray);line-height:1.8;border-top:1px solid var(--line);padding-top:16px;}
+    .faq-a a{color:var(--teal);text-decoration:none;}
+    .faq-a a:hover{text-decoration:underline;}
+
+    /* CONTACT CARD */
+    .contact-card{background:var(--navy);border-radius:24px;padding:48px 40px;text-align:center;margin-top:60px;position:relative;overflow:hidden;}
+    .contact-card::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:var(--teal);border-radius:50%;opacity:0.1;}
+    .contact-icon{font-size:48px;margin-bottom:16px;}
+    .contact-title{font-family:'Caveat',cursive;font-size:36px;font-weight:700;color:white;margin-bottom:10px;}
+    .contact-sub{font-size:16px;font-weight:600;color:rgba(255,255,255,0.55);margin-bottom:32px;}
+    .contact-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:white;padding:16px 36px;border-radius:50px;font-size:16px;font-weight:800;text-decoration:none;transition:transform 0.2s,background 0.2s;}
+    .contact-btn:hover{transform:scale(1.04);background:var(--teal-d);}
+    .contact-note{font-size:13px;font-weight:600;color:rgba(255,255,255,0.35);margin-top:14px;}
+
+    footer{text-align:center;padding:32px;font-size:13px;color:var(--gray);font-weight:600;border-top:2px solid var(--line);}
+    footer a{color:var(--teal);text-decoration:none;}
+
+    @media(max-width:600px){
+      nav{padding:16px 20px;}
+      .hero{padding:60px 24px 48px;}
+      .categories{padding:32px 20px 0;}
+      main{padding:32px 16px 80px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span class="dot"></span> SchoolFlow</a>
+  <a href="index.html" class="back">← Zurück zur Startseite</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Hilfe & Support</div>
+  <h1 class="hero-title">Wie können wir<br>dir <span class="hl">helfen?</span></h1>
+  <p class="hero-sub">Hier findest du Antworten auf die häufigsten Fragen zu SchoolFlow.</p>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Frage suchen..." oninput="filterFAQ()" />
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat('all', this)">Alle</button>
+  <button class="cat-btn" onclick="filterCat('start', this)">🚀 Einstieg</button>
+  <button class="cat-btn" onclick="filterCat('noten', this)">⭐ Noten</button>
+  <button class="cat-btn" onclick="filterCat('klausuren', this)">📅 Klausuren</button>
+  <button class="cat-btn" onclick="filterCat('pro', this)">🔒 Pro</button>
+  <button class="cat-btn" onclick="filterCat('technik', this)">⚙️ Technik</button>
+</div>
+
+<main>
+
+  <!-- EINSTIEG -->
+  <div class="section-title" data-cat="start"><span class="icon">🚀</span> Einstieg</div>
+
+  <div class="faq-item" data-cat="start">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wie richte ich SchoolFlow ein?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Nach dem ersten Start führt dich das Onboarding durch die Einrichtung. Du legst zuerst deine Schulfächer an (Einstellungen → Fächer), wählst Farben und gibst die Gewichtung schriftlich/mündlich ein. Danach kannst du sofort Hausaufgaben, Klausuren und Noten eintragen.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="start">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Muss ich ein Konto erstellen?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Nein! SchoolFlow funktioniert komplett ohne Registrierung. Alle deine Daten werden lokal auf deinem Gerät gespeichert. Kein Konto, keine E-Mail, kein Passwort nötig.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="start">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Für welche Geräte ist SchoolFlow verfügbar?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>SchoolFlow ist aktuell für Android verfügbar und kann kostenlos im Google Play Store heruntergeladen werden. Eine iOS-Version ist in Planung.</p></div>
+  </div>
+
+  <!-- NOTEN -->
+  <div class="section-title" data-cat="noten"><span class="icon">⭐</span> Noten</div>
+
+  <div class="faq-item" data-cat="noten">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wie trage ich eine Note ein?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Gehe in den Tab „Noten" → „Fächerübersicht" → tippe auf ein Fach. Dort kannst du über das + Symbol schriftliche (Klausuren) und mündliche Noten hinzufügen. Bei Klausuren kannst du das genaue Datum oder bei Unsicherheit nur das Halbjahr angeben.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="noten">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wie berechnet SchoolFlow meinen Notenschnitt?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Der Schnitt wird automatisch aus deinen eingetragenen Noten berechnet. Du kannst in den Fach-Einstellungen die Gewichtung schriftlich/mündlich selbst festlegen (z.B. 60%/40%). Der Gesamtschnitt ergibt sich aus allen Fächern kombiniert.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="noten">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Kann ich zwischen Noten (1–6) und Punkten (0–15) wechseln?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Ja! In den Einstellungen unter „Schule" kannst du den Notenmodus zwischen klassischen Schulnoten (1–6) und dem Punktesystem (0–15, für Oberstufe/Gymnasium) umschalten.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="noten">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Was ist der Unterschied zwischen Halbjahr 1 und 2?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>SchoolFlow trennt Noten automatisch nach Halbjahr. Halbjahr 1 läuft von August bis Januar, Halbjahr 2 von Februar bis Juli. Du kannst im Notendetail jederzeit zwischen den Halbjahren wechseln und siehst den Schnitt für jedes Halbjahr separat sowie den Jahresschnitt.</p></div>
+  </div>
+
+  <!-- KLAUSUREN -->
+  <div class="section-title" data-cat="klausuren"><span class="icon">📅</span> Klausuren & Hausaufgaben</div>
+
+  <div class="faq-item" data-cat="klausuren">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wie funktioniert der Lernmodus?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Wenn du eine Klausur einträgst, gibst du an wie viele Minuten du täglich lernen möchtest. SchoolFlow zeigt dir dann pro Tag an wie lange du noch lernen solltest. Im Klausur-Detail kannst du gelernte Einheiten abhaken und deinen Fortschritt verfolgen.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="klausuren">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wo sehe ich vergangene Klausuren und deren Noten?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Im Klausuren-Tab gibt es oben den Button „Letzte Klausuren". Dort findest du alle vergangenen Klausuren. Du kannst dort auch nachträglich eine Note eintragen, die dann automatisch in deinen Notenschnitt einfließt.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="klausuren">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Werden erledigte Hausaufgaben automatisch gelöscht?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Ja. Wenn du Hausaufgaben als erledigt markierst, werden sie beim nächsten Verlassen des Hausaufgaben-Screens automatisch entfernt. So bleibt deine Liste immer übersichtlich.</p></div>
+  </div>
+
+  <!-- PRO -->
+  <div class="section-title" data-cat="pro"><span class="icon">🔒</span> SchoolFlow Pro</div>
+
+  <div class="faq-item" data-cat="pro">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Was ist in der Pro-Version enthalten?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>SchoolFlow Pro enthält: keine Werbung, detaillierte Lernstatistiken, anpassbare Themes & Akzentfarben (getrennt für Light und Dark Mode), exklusive App Icons und alle zukünftigen Pro-Features. Einmaliger Kauf für 4,99 €, kein Abo.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="pro">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wie kaufe ich SchoolFlow Pro?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Tippe in der App unten rechts auf „Mehr" → „SchoolFlow Pro". Dort findest du alle Pro-Features und den Kaufbutton. Die Zahlung läuft sicher über Google Play.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="pro">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Was passiert wenn ich die App neu installiere – ist Pro dann weg?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Nein! Dein Pro-Kauf ist an dein Google-Konto gebunden. Wenn du die App neu installierst und dich mit demselben Google-Konto anmeldest, wird Pro automatisch wiederhergestellt – kostenlos und ohne erneuten Kauf.</p></div>
+  </div>
+
+  <!-- TECHNIK -->
+  <div class="section-title" data-cat="technik"><span class="icon">⚙️</span> Technik & Datenschutz</div>
+
+  <div class="faq-item" data-cat="technik">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Wo werden meine Daten gespeichert?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Alle deine Daten (Noten, Fächer, Hausaufgaben, Klausuren) werden ausschließlich lokal auf deinem Gerät gespeichert. Es findet keine Übertragung an externe Server statt. Weitere Infos findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="technik">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Kann ich meine Daten sichern oder übertragen?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Aktuell ist ein manuelles Backup über die Android-Systemsicherung möglich (Einstellungen → System → Sicherung). Eine eigene Export/Import-Funktion ist für eine zukünftige Version geplant.</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="technik">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Die App stürzt ab oder verhält sich komisch – was tun?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>Versuche zunächst die App komplett zu schließen und neu zu starten. Falls das Problem weiterhin besteht, schreibe uns bitte an <a href="mailto:support@schoolflow.info">support@schoolflow.info</a> mit einer kurzen Beschreibung des Problems und deinem Android-Gerät. Wir helfen so schnell wie möglich!</p></div>
+  </div>
+
+  <div class="faq-item" data-cat="technik">
+    <div class="faq-q" onclick="toggle(this)">
+      <span class="faq-q-text">Welche Android-Version wird mindestens benötigt?</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a"><p>SchoolFlow benötigt mindestens Android 8.0 (API Level 26). Für die beste Erfahrung empfehlen wir Android 12 oder neuer.</p></div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <div class="contact-icon">✉️</div>
+    <div class="contact-title">Noch Fragen?</div>
+    <p class="contact-sub">Keine Antwort gefunden? Wir helfen dir gerne persönlich weiter – meist innerhalb von 24 Stunden.</p>
+    <a href="mailto:support@schoolflow.info" class="contact-btn">✉️ support@schoolflow.info</a>
+    <div class="contact-note">Antwortzeit: in der Regel innerhalb von 24 Stunden</div>
+  </div>
+
+</main>
+
+<footer>© 2026 SchoolFlow · Arthur Schulte · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+
+<script>
+  function toggle(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  function filterCat(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.faq-item, .section-title').forEach(el => {
+      if (cat === 'all' || el.dataset.cat === cat) {
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  function filterFAQ() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.section-title').forEach(t => t.style.display = q ? 'none' : '');
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    if (!q) document.querySelector('.cat-btn').classList.add('active');
+  }
+</script>
+</body>
+</html>
